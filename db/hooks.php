@@ -33,4 +33,8 @@ $callbacks = [
         'hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => [\tiny_c4lauthor\hook_callbacks::class, 'before_footer_html_generation'],
     ],
+    [
+        'hook' => \core\hook\output\before_html_attributes::class,
+        'callback' => [\tiny_c4lauthor\hook_listener::class, 'before_html_attributes'],
+    ],
 ];

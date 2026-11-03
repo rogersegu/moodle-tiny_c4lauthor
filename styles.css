@@ -15,6 +15,7 @@
   --c4l-rule: #cbd1e1; /* visible lines: tab and table borders */
   --c4l-rule-soft: #e2e7f1; /* fainter lines: the carousel's slide count */
   --c4l-text-strong: #454952; /* text that must not take a link's colour */
+  --c4l-frame-border: var(--bs-gray-200);
   --c4l-text: inherit;
   --c4l-text-muted: #686d79;
   --c4l-on-accent: #fff; /* text on --c4l-solid-* fills */
@@ -4106,6 +4107,20 @@ body.mce-content-body .collapse:not(.show),
 
 p.c4l-spacer + p.c4l-spacer {
   display: none;
+}
+
+html[data-c4l-framed]:not([data-bs-theme=dark]) #region-main {
+  background-color: var(--c4l-surface);
+  padding: 36px;
+  border-radius: 0.5rem;
+}
+
+html[data-c4l-framed=border]:not([data-bs-theme=dark]) #region-main {
+  border: 1px solid var(--c4l-frame-border);
+}
+
+html[data-c4l-framed=shadow]:not([data-bs-theme=dark]) #region-main {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
 }
 
 /* Media queries — component styles only */

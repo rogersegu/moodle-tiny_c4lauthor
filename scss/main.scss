@@ -17,6 +17,8 @@
 @import "helpers";
 @import "button_icons";
 @import "overrides";
+// Only main.scss: #region-main does not exist inside the editor.
+@import "page_frame";
 @import "responsive";
 @import "variants";
 @import "precision_ui";

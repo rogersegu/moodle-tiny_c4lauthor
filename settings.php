@@ -60,6 +60,27 @@ if ($ADMIN->fulltree) {
         get_string('componentaccess_desc', 'tiny_c4lauthor')
     ));
 
+    // Give the activity content area its own surface.
+    $settings->add(new admin_setting_configcheckbox(
+        'tiny_c4lauthor/pageframe',
+        get_string('pageframe', 'tiny_c4lauthor'),
+        get_string('pageframe_desc', 'tiny_c4lauthor'),
+        0
+    ));
+
+    // How that surface is separated from the page. Only meaningful with the above on.
+    $settings->add(new admin_setting_configselect(
+        'tiny_c4lauthor/pageframestyle',
+        get_string('pageframestyle', 'tiny_c4lauthor'),
+        get_string('pageframestyle_desc', 'tiny_c4lauthor'),
+        'shadow',
+        [
+            'border' => get_string('pageframestyle_border', 'tiny_c4lauthor'),
+            'shadow' => get_string('pageframestyle_shadow', 'tiny_c4lauthor'),
+        ]
+    ));
+    $settings->hide_if('tiny_c4lauthor/pageframestyle', 'tiny_c4lauthor/pageframe', 'notchecked');
+
     // AI Suggest settings heading.
     $settings->add(new admin_setting_heading(
         'tiny_c4lauthor/ai_settings',

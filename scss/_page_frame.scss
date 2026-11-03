@@ -1,0 +1,36 @@
+// A surface for the activity content area, in light mode only.
+//
+// Moodle 5.3 gave the page a grey background ($body-bg: $gray-100 in
+// theme/boost/scss/preset/default.scss), and #region-main takes that same colour
+// from --bs-body-bg in theme/boost/scss/moodle/core.scss. The components are drawn
+// for the surface they are composed on: the pale tints lose their edge against grey,
+// and the card components rely on their own ring and shadow rather than on the page
+// contrasting with them. This restores that surface and lifts the region off the page.
+//
+// Light mode only, because that is where the problem is: the dark palette already
+// composes the components against a dark surface. Written as a :not() on dark rather
+// than a requirement for light, because theme_boost sets data-bs-theme only when
+// colour modes are enabled — a site with them switched off carries no attribute at
+// all and still needs this. It also has to be decided here rather than in the hook:
+// "auto" is resolved by a script in the browser after the server has rendered, so the
+// server does not know which mode the page will end up in.
+//
+// The rules are in the stylesheet unconditionally, because Moodle aggregates and
+// caches each plugin's styles.css per theme. What varies per request is the
+// attribute, which tiny_c4lauthor\hook_listener adds only on a module context, only
+// on 5.3 and later, and only when the administrator has switched the setting on. Its
+// value carries which edge was chosen, so both treatments can live here.
+
+html[data-c4l-framed]:not([data-bs-theme="dark"]) #region-main {
+    background-color: var(--c4l-surface);
+    padding: 36px;
+    border-radius: .5rem;
+}
+
+html[data-c4l-framed="border"]:not([data-bs-theme="dark"]) #region-main {
+    border: 1px solid var(--c4l-frame-border);
+}
+
+html[data-c4l-framed="shadow"]:not([data-bs-theme="dark"]) #region-main {
+    box-shadow: 0 4px 8px rgb(0 0 0 / .06);
+}
