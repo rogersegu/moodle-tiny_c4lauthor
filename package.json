@@ -3,9 +3,11 @@
     "private": true,
     "description": "Authoring environment for the Components for Learning (C4L) set in the Moodle TinyMCE editor.",
     "scripts": {
-        "sass": "sass --no-source-map --style=expanded scss/main.scss styles.css && sass --no-source-map --style=expanded scss/editor.scss editor_styles.css"
+        "sass": "sass --no-source-map --style=expanded scss/main.scss styles.css && sass --no-source-map --style=expanded scss/editor.scss editor_styles.css",
+        "test": "node --import ./tests/js/register.mjs --test \"tests/js/*.test.mjs\""
     },
     "devDependencies": {
+        "jsdom": "^26.1.0",
         "sass": "^1.64.1"
     }
 }
