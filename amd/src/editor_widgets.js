@@ -145,6 +145,35 @@ const drawTabs = (root, strings, preview) => {
 };
 
 /**
+ * Keep a component the author has just changed where they can see it.
+ *
+ * Adding or removing a tab or a slide changes how tall the component is, often by a
+ * lot: the tab that was on show may have held an image and the one that replaces it
+ * a line of text. Nothing scrolls, but everything below moves up, and a component
+ * whose top was already above the viewport goes out of the window entirely. From the
+ * author's side that is indistinguishable from the page having scrolled away.
+ *
+ * @param {HTMLElement} root The component.
+ */
+const keepInView = (root) => {
+    const view = root.ownerDocument.defaultView;
+    if (!view || typeof view.scrollBy !== 'function') {
+        return;
+    }
+    const margin = 16;
+    const box = root.getBoundingClientRect();
+    if (box.top < margin) {
+        view.scrollBy(0, box.top - margin);
+        return;
+    }
+    if (box.bottom > view.innerHeight - margin) {
+        // Never past its own top: a component taller than the window is read from
+        // the top, where its tabs are.
+        view.scrollBy(0, Math.min(box.bottom - view.innerHeight + margin, box.top - margin));
+    }
+};
+
+/**
  * Handle a click on a tabs control.
  *
  * @param {Object|null} editor The editor, when the click is an edit rather than a preview.
@@ -520,6 +549,7 @@ export const attach = async(editor) => {
         if (changed) {
             editor.undoManager.add();
             editor.nodeChanged();
+            keepInView(root);
         }
     };
 
