@@ -14,6 +14,11 @@
 scss/                                       export-ignore
 package.json                                export-ignore
 
+# The JavaScript tests and what runs them. They need jsdom, a development
+# dependency, and Moodle never loads them: a site that installs the plugin has
+# no use for them. The PHP tests stay, as Moodle's own tooling expects them.
+tests/js/                                   export-ignore
+
 # The build of dist/, which the standalone fallback page reads. dist/ itself ships.
 tools/                                      export-ignore
 
