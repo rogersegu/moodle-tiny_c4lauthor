@@ -147,13 +147,14 @@ const drawTabs = (root, strings, preview) => {
 /**
  * Handle a click on a tabs control.
  *
+ * @param {Object|null} editor The editor, when the click is an edit rather than a preview.
  * @param {HTMLElement} root
  * @param {string} action
  * @param {HTMLElement} target
  * @param {Object} strings
  * @returns {boolean} whether the content changed
  */
-const tabsAction = (root, action, target, strings) => {
+const tabsAction = (editor, root, action, target, strings) => {
     const doc = root.ownerDocument;
     const {items, index} = itemsOf(root, '.c4l-tab');
     if (action === 'tabs-select') {
@@ -175,6 +176,14 @@ const tabsAction = (root, action, target, strings) => {
         tab.append(title, content);
         (items[items.length - 1] || root.firstChild).after(tab);
         show([...items, tab], items.length);
+        // The caret goes into the title of the tab that was just added. The editor
+        // brings the caret into view after a change, and left where the click found it
+        // — outside the component — that means scrolling to whatever sits below, which
+        // a taller component has just pushed down and off the screen. It also leaves
+        // the author ready to name the tab, since the title it was given is selected.
+        if (editor) {
+            editor.selection.select(title, true);
+        }
         return true;
     }
     if (action === 'tabs-delete' && items.length > 1) {
@@ -440,7 +449,7 @@ export const attachPreview = async(doc) => {
             return;
         }
         if (action === 'tabs-select') {
-            tabsAction(root, action, target, strings);
+            tabsAction(null, root, action, target, strings);
             drawTabs(root, strings, true);
             return;
         }
@@ -503,7 +512,7 @@ export const attach = async(editor) => {
             return;
         }
         const changed = root.classList.contains('c4lv-tabs')
-            ? tabsAction(root, action, target, strings)
+            ? tabsAction(editor, root, action, target, strings)
             : carouselAction(editor, root, action, strings);
         if (root.classList.contains('c4lv-tabs')) {
             drawTabs(root, strings);
